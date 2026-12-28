@@ -1,0 +1,40 @@
+name: Services site review (no deploy)
+on:
+  push:
+    branches: [unknown-developer/implementation-readiness]
+permissions:
+  contents: read
+concurrency:
+  group: cybernetics-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.5'
+      - name: Install pinned dependencies
+        id: install
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Contact and source-policy tests
+        run: node --test tests/*.mjs
+      - name: Typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run typecheck
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run lint
+      - name: Build without credentials
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run build

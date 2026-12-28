@@ -43,7 +43,7 @@ export default function ContactUsContent() {
             </h2>
             <div className="w-[60px] h-[3px] bg-primary mx-auto mb-6"></div>
             <p className="text-slate-400 text-[18px] max-w-2xl mx-auto">
-              Have a project in mind? Let's talk about how we can help your business grow with our technology solutions.
+              Have a project in mind? Let&apos;s talk about how we can help your business grow with our technology solutions.
             </p>
           </div>
 
@@ -133,7 +133,7 @@ export default function ContactUsContent() {
                         maxLength={CONTACT_LIMITS.message}
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Your message..." 
+                      placeholder="Describe your goal, required deliverables, timeframe and optional budget. Do not include passwords or confidential data." 
                       rows={5}
                       required
                       className="w-full bg-slate-900 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors resize-none"

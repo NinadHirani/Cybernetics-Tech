@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
           
           <section>
             <h2 className="text-2xl font-bold text-white mb-4">1. Information We Collect</h2>
-            <p>We collect information that you provide directly to us, such as when you fill out a contact form, request a quote, or communicate with us via email. This may include your name, email address, phone number, and any other information you choose to provide.</p>
+            <p>The contact form constructs an email draft in your browser. It does not submit a form to a Cybernetics Tech server. If you choose to send the email using your email app, its contents are shared with the recipient and handled by your email provider. The hosting and image delivery services may receive ordinary request information. Please do not include passwords, credentials or sensitive personal data in an initial inquiry.</p>
           </section>
 
           <section>

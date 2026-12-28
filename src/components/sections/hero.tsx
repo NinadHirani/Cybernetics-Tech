@@ -99,7 +99,7 @@ const Hero = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-[18px] md:text-[22px] font-medium font-body text-slate-400 mb-10 leading-[1.6] max-w-2xl"
             >
-              Empowering businesses with enterprise-grade IT solutions and cutting-edge cybernetics. Reliability, scalability, and excellence delivered.
+              Websites, apps and workflow tools built around a clear problem, practical scope and agreed handover.
             </motion.p>
             
             <motion.div 
@@ -116,10 +116,10 @@ const Hero = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
               </Link>
               <Link 
-                href="/who-we-are" 
+                href="/contact-us" 
                 className="px-8 py-4 rounded-lg text-sm font-bold font-display text-white border border-white/20 hover:bg-white/5 transition-all duration-300 hover:scale-105"
               >
-                WHO WE ARE
+                REQUEST A QUOTE
               </Link>
             </motion.div>
           </motion.div>

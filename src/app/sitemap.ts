@@ -1,17 +1,10 @@
 import { MetadataRoute } from 'next';
+import { services } from '@/lib/service-catalog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://cybernetics-tech.vercel.app';
 
-  const services = [
-    'web-development',
-    'app-development',
-    'graphics-design',
-    'seo-service',
-    'software-development',
-  ];
-
-  const serviceUrls = services.map((slug) => ({
+  const serviceUrls = services.map(({ slug }) => ({
     url: `${baseUrl}/services/${slug}`,
     changeFrequency: 'monthly' as const,
     priority: 0.7,

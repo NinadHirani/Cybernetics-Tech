@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Our Work",
-  description: "Browse the projects showcased by Cybernetics Tech, spanning web, software, and digital solutions.",
+  description: "Explore illustrative web, software and mobile project scopes. These are examples, not completed client case studies.",
   alternates: { canonical: "/our-work" },
 };
 import PortfolioSection from "@/components/sections/portfolio";
