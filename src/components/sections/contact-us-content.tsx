@@ -4,6 +4,7 @@ import Navbar from "@/components/sections/navbar";
 import Footer from "@/components/sections/footer";
 import { Mail, MapPin } from "lucide-react";
 import { useState } from "react";
+import { CONTACT_LIMITS, contactDraft } from "@/lib/contact-draft";
 
 export default function ContactUsContent() {
   const [formData, setFormData] = useState({
@@ -13,13 +14,20 @@ export default function ContactUsContent() {
     message: ""
   });
 
+  const [status, setStatus] = useState("");
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:cyberneticstech001@gmail.com?subject=${encodeURIComponent(formData.subject || "Contact Inquiry")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-    window.location.href = mailtoLink;
+    try {
+      const link = contactDraft(formData);
+      setStatus("Your email app should open with a draft. Review it and press Send there; nothing has been sent by this website.");
+      window.location.href = link;
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Unable to prepare your draft. Please email us directly.");
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setStatus("");
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
@@ -75,10 +83,12 @@ export default function ContactUsContent() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-slate-300">Full Name</label>
+                      <label htmlFor="contact-name" className="text-sm font-medium text-slate-300">Full Name</label>
                       <input 
                         type="text" 
                         name="name"
+                        id="contact-name"
+                        maxLength={CONTACT_LIMITS.name}
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="John Doe" 
@@ -87,10 +97,12 @@ export default function ContactUsContent() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-slate-300">Email Address</label>
+                      <label htmlFor="contact-email" className="text-sm font-medium text-slate-300">Email Address</label>
                       <input 
                         type="email" 
                         name="email"
+                        id="contact-email"
+                        maxLength={CONTACT_LIMITS.email}
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="john@example.com" 
@@ -100,10 +112,12 @@ export default function ContactUsContent() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-300">Subject</label>
+                    <label htmlFor="contact-subject" className="text-sm font-medium text-slate-300">Subject</label>
                     <input 
                       type="text" 
                       name="subject"
+                        id="contact-subject"
+                        maxLength={CONTACT_LIMITS.subject}
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="How can we help?" 
@@ -112,9 +126,11 @@ export default function ContactUsContent() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-300">Message</label>
+                    <label htmlFor="contact-message" className="text-sm font-medium text-slate-300">Message</label>
                     <textarea 
                       name="message"
+                        id="contact-message"
+                        maxLength={CONTACT_LIMITS.message}
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Your message..." 
@@ -127,8 +143,9 @@ export default function ContactUsContent() {
                     type="submit"
                     className="w-full py-4 rounded-lg bg-primary text-white font-bold uppercase tracking-wider hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                   >
-                    Send Message
+                    Open email draft
                   </button>
+                  <p className="text-sm text-slate-400" role="status">{status || "This form prepares an email draft in your email app. It does not send or store your details."}</p>
                 </form>
               </div>
             </div>
