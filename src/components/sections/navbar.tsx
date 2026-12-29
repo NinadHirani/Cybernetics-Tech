@@ -195,6 +195,9 @@ interface Column {
               {/* Mobile Menu Toggle */}
               <button
                 className="lg:hidden p-2 text-white"
+                aria-label="Open navigation"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 <Menu className="w-7 h-7" />
@@ -204,8 +207,11 @@ interface Column {
 
           {/* Mobile Sidebar */}
           <div
+            id="mobile-navigation"
+            aria-hidden={!mobileMenuOpen}
+            inert={!mobileMenuOpen}
             className={cn(
-              "fixed inset-0 bg-background/95 backdrop-blur-xl z-[2000] lg:hidden transition-all duration-500 ease-in-out flex flex-col",
+              "fixed inset-0 bg-background/95 backdrop-blur-xl z-[2000] lg:hidden transition-all duration-500 ease-in-out flex flex-col overflow-y-auto",
               mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
             )}
           >
@@ -216,7 +222,7 @@ interface Column {
                    </Link>
                    <SleepingCat className="scale-75" />
                  </div>
-                 <button onClick={() => setMobileMenuOpen(false)} className="text-[40px] font-light text-white">
+                 <button aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)} className="text-[40px] font-light text-white">
 
                  ×
                </button>
@@ -230,6 +236,8 @@ interface Column {
                       {(item.isMega || item.isFlyout) && (
                         <button
                           onClick={() => setActiveSubMenu(activeSubMenu === item.title ? null : item.title)}
+                          aria-label={`Toggle ${item.title} links`}
+                          aria-expanded={activeSubMenu === item.title}
                           className="p-2 text-primary"
                         >
                           <ChevronDown className={cn("w-6 h-6 transition-transform", activeSubMenu === item.title ? "rotate-180" : "")} />

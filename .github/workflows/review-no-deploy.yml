@@ -38,3 +38,18 @@ jobs:
       - name: Build without credentials
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: bun run build
+
+      - name: Install isolated Chromium test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mobile-browser" --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          node "$RUNNER_TEMP/mobile-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Mobile viewport browser smoke (local server only)
+        env:
+          NODE_ENV: production
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/mobile-browser/node_modules"
+          bun run start --hostname 127.0.0.1 --port 3100 > /tmp/cyber-review-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          node scripts/mobile-browser-smoke.mjs
