@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = 'http://127.0.0.1:3100';
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE || undefined });
 const sizes = [{width:320,height:568},{width:360,height:800},{width:412,height:915}];
 const pages = [
   ['/', 'Driving Digital Innovation with Cybernetics'],
@@ -35,8 +35,22 @@ try {
     await page.getByLabel('Subject').fill('Synthetic service inquiry');
     await page.getByLabel('Message').fill('Local-only mobile form check. Do not send.');
     assert.ok(await page.locator('form').evaluate(form=>form.checkValidity()));
+    await page.getByRole('button',{name:'Prepare email draft'}).click();
+    const draft=page.getByRole('link',{name:'Open email draft'});
+    const url=new URL(await draft.getAttribute('href'));
+    assert.equal(url.protocol,'mailto:');
+    assert.equal(url.pathname,'cyberneticstech001@gmail.com');
+    assert.equal(url.searchParams.get('subject'),'Synthetic service inquiry');
+    assert.ok(url.searchParams.get('body').includes('Local-only mobile form check. Do not send.'));
     await page.getByLabel('Email Address').fill('invalid');
+    assert.equal(await draft.count(),0);
     assert.equal(await page.locator('form').evaluate(form=>form.checkValidity()),false);
+    const sitemap=await context.request.get(base+'/sitemap.xml');
+    assert.ok(sitemap.ok());
+    const xml=await sitemap.text();
+    for (const [path] of pages) assert.ok(xml.includes('https://cybernetics-tech.vercel.app'+(path==='/'?'':path)),path);
+    const robots=await context.request.get(base+'/robots.txt');
+    assert.ok((await robots.text()).includes('https://cybernetics-tech.vercel.app/sitemap.xml'));
     const menu = page.getByRole('button',{name:'Open navigation'});
     await menu.tap();
     await page.getByRole('button',{name:'Close navigation'}).waitFor({state:'visible'});

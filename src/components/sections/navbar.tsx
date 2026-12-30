@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, Check, Github } from "lucide-react";
+import { ChevronDown, Menu, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
 import { SleepingCat } from "@/components/ui/sleeping-cat";

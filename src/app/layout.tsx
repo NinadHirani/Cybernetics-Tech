@@ -4,14 +4,11 @@ import { ClickEffect } from "@/components/ui/click-effect";
 
 const SITE_URL = "https://cybernetics-tech.vercel.app";
 
-const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/c7eda8bf-0b51-4df9-bd1e-d810430a3d49/Cybernetic-Tech-Logo-1768224421817.png?width=8000&height=8000&resize=contain";
-
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Cybernetics Tech",
   url: SITE_URL,
-  logo: LOGO_URL,
   email: "cyberneticstech001@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -40,16 +37,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Cybernetics Tech",
     locale: "en_IN",
-    images: [{ url: LOGO_URL, alt: "Cybernetics Tech logo" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: [LOGO_URL],
-  },
-  icons: {
-    icon: LOGO_URL,
-    shortcut: LOGO_URL,
-    apple: LOGO_URL,
   },
   verification: {
     google: "UWHykeotugc6QJut4kG9SQ25BCR8_cI38-4Tnhdo5Nw", // This generates the <meta> tag

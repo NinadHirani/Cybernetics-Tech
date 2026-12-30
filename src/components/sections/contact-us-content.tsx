@@ -15,19 +15,22 @@ export default function ContactUsContent() {
   });
 
   const [status, setStatus] = useState("");
+  const [draft, setDraft] = useState("");
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const link = contactDraft(formData);
-      setStatus("Your email app should open with a draft. Review it and press Send there; nothing has been sent by this website.");
-      window.location.href = link;
+      setDraft(link);
+      setStatus("Draft prepared. Review and open it in your email app when you are ready; nothing has been sent.");
     } catch (error) {
+      setDraft("");
       setStatus(error instanceof Error ? error.message : "Unable to prepare your draft. Please email us directly.");
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setStatus("");
+    setDraft("");
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
@@ -143,8 +146,9 @@ export default function ContactUsContent() {
                     type="submit"
                     className="w-full py-4 rounded-lg bg-primary text-white font-bold uppercase tracking-wider hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                   >
-                    Open email draft
+                    Prepare email draft
                   </button>
+                  {draft && <a className="block rounded-lg border border-primary px-4 py-3 text-center font-medium text-white" href={draft}>Open email draft</a>}
                   <p className="text-sm text-slate-400" role="status">{status || "This form prepares an email draft in your email app. It does not send or store your details."}</p>
                 </form>
               </div>
